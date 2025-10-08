@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - PORT=3000
+      - TEMP_URL_TTL_MS=${TEMP_URL_TTL_MS:-300000}
+      - TEMP_STORAGE_DIR=/tmp/api-pdf-cache
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+    volumes:
+      - pdf-cache:/tmp/api-pdf-cache
+
+volumes:
+  pdf-cache:
